@@ -60,16 +60,6 @@ def make_password():
     chars = string.ascii_letters + string.digits + "!@#$%&*"
     print("".join(secrets.choice(chars) for _ in range(length)))
 
-import hashlib
-
-def hash_file():
-    name = input("File name: ")
-    try:
-        with open(name, "rb") as f:
-            print("SHA256:", hashlib.sha256(f.read()).hexdigest())
-    except OSError:
-        print("Cannot open file")
-
 while True:
     print("\n=== Security Toolkit ===")
     print("1. Check password strength")
@@ -77,10 +67,9 @@ while True:
     print("3. Hash text")
     print("4. Scan common ports")
     print("5. Generate password")
-    print("6. File fingerprint")
-    print("7. Exit")
+    print("6. Exit")
 
-    choice = input("Choose an option (1-7): ")
+    choice = input("Choose an option (1-6): ")
 
     if choice == "1":
         pw = input("Enter password: ")
@@ -116,9 +105,6 @@ while True:
         make_password()
 
     elif choice == "6":
-        hash_file()
-
-    elif choice == "7":
         print("Goodbye!")
         break
 
